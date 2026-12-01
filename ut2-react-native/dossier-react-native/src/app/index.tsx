@@ -28,6 +28,8 @@ export default function Index() {
       <Link href="/practica19" style={styles.enlace}>Práctica 19 · Insertar emoticonos</Link>
       <Link href="/stack/p20" style={styles.enlace}>Práctica 20 · Primer Stack</Link>
       <Link href="/stack/p21" style={styles.enlace}>Práctica 21 · Stack con tres pantallas</Link>
+      <Link href="/stack/p22" style={styles.enlace}>Práctica 22 · Personalizar cabecera</Link>
+      <Link href="/stack/p23" style={styles.enlace}>Práctica 23 · Lista de tareas</Link>
     </ScrollView>
   );
 }

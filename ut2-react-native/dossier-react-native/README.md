@@ -124,3 +124,16 @@ Configuro `Stack` en `src/app/stack/p21/` con tres pantallas (`index.tsx`, `segu
 ![cap31](assets/img/cap31.png)
 ![cap32](assets/img/cap32.png)
 ![cap33](assets/img/cap33.png)
+
+### Práctica 22. Personalizar la cabecera
+Personalizo la cabecera mediante `screenOptions` aplicando un color de fondo con `headerStyle`, el texto en blanco con `headerTintColor`, el título centrado con `headerTitleAlign: 'center'`, mi nombre como `title` y oculto la flecha de retroceso con `headerBackVisible: false`. Al navegar a la segunda pantalla con `router.push()` y volver atrás usando el gesto de navegación de Android, se comprueba que el retroceso nativo del sistema sigue funcionando con normalidad aunque el botón visual esté oculto.
+
+![cap34](assets/img/cap34.png)
+![cap35](assets/img/cap35.png)
+
+### Práctica 23. Lista de tareas
+Comparto el estado global entre ambas pantallas envolviendo el layout con un proveedor de `Context` (`TareasProvider`), generando identificadores únicos con `Date.now()` y manteniendo las tareas sincronizadas al navegar. Además, permito marcar tareas como completadas aplicando `textDecorationLine: 'line-through'` e iconos diferenciados, así como eliminarlas de la lista.
+
+![cap36](assets/img/cap36.png)
+![cap37](assets/img/cap37.png)
+

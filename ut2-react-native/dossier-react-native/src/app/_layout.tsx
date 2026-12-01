@@ -26,6 +26,8 @@ export default function RootLayout() {
       <Stack.Screen name="practica19" options={{ title: 'Práctica 19 · Insertar emoticonos' }} />
       <Stack.Screen name="stack/p20" options={{ title: 'Práctica 20 · Primer Stack' }} />
       <Stack.Screen name="stack/p21" options={{ title: 'Práctica 21 · Stack con tres pantallas' }} />
+      <Stack.Screen name="stack/p22" options={{ title: 'Práctica 22 · Personalizar cabecera' }} />
+      <Stack.Screen name="stack/p23" options={{ title: 'Práctica 23 · Lista de tareas' }} />
     </Stack>
   );
 }
