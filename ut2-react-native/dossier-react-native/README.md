@@ -137,3 +137,12 @@ Comparto el estado global entre ambas pantallas envolviendo el layout con un pro
 ![cap36](assets/img/cap36.png)
 ![cap37](assets/img/cap37.png)
 
+### Práctica 24. Drawer con tareas y «About»
+Una opción del menú abre el listado y edición de tareas mediante `Stack`, mientras que la segunda muestra la pantalla `AboutScreen` con mis datos personales y del curso.
+
+![cap38](assets/img/cap38.png)
+![cap39](assets/img/cap39.png)
+
+
+
+

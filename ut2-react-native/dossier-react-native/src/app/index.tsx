@@ -30,6 +30,7 @@ export default function Index() {
       <Link href="/stack/p21" style={styles.enlace}>Práctica 21 · Stack con tres pantallas</Link>
       <Link href="/stack/p22" style={styles.enlace}>Práctica 22 · Personalizar cabecera</Link>
       <Link href="/stack/p23" style={styles.enlace}>Práctica 23 · Lista de tareas</Link>
+      <Link href="/drawer/p24" style={styles.enlace}>Práctica 24 · Drawer con tareas y «About»</Link>
     </ScrollView>
   );
 }
