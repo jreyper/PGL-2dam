@@ -6,6 +6,9 @@ const botonBuscar = formulario.querySelector("button");
 const filtroTipo = document.querySelector("#filtro-tipo");
 
 let pokemons = [];
+const zonaComparacion = document.createElement("section");
+zonaComparacion.innerHTML = `<h2>Comparar Pokémon</h2><select id="comparar-1"></select><select id="comparar-2"></select><button id="boton-comparar" type="button">Comparar</button><div id="resultado-comparacion"></div>`;
+resultado.insertAdjacentElement("beforebegin", zonaComparacion);
 
 //Aqui obtengo un Pokémon de la API
 async function obtenerPokemon(id) {
@@ -37,6 +40,7 @@ async function cargarPokemons() {
     }
 
     crearFiltroTipos();
+    cargarOpcionesComparacion();
     mostrarPokemons(pokemons);
 
     mensaje.textContent = "¡Los 151 Pokémon se han cargado correctamente!";
@@ -257,8 +261,8 @@ function mostrarDetalles(pokemon) {
       <li>
         <span>
           ${formatearNombre(
-            estadistica.nombre.replace("-", " ")
-          )}
+      estadistica.nombre.replace("-", " ")
+    )}
         </span>
 
         <strong>
@@ -356,11 +360,36 @@ function mostrarDetalles(pokemon) {
   });
 }
 
+function cargarOpcionesComparacion() {
+  const select1 = document.querySelector("#comparar-1");
+  const select2 = document.querySelector("#comparar-2");
+  for (const pokemon of pokemons) {
+    const opcion1 = new Option(pokemon.nombre, pokemon.id);
+    const opcion2 = new Option(pokemon.nombre, pokemon.id);
+    select1.add(opcion1);
+    select2.add(opcion2);
+  }
+  select2.selectedIndex = 1;
+}
+
+document.querySelector("#boton-comparar").addEventListener("click", function () {
+  const p1 = pokemons.find(p => p.id === Number(document.querySelector("#comparar-1").value));
+  const p2 = pokemons.find(p => p.id === Number(document.querySelector("#comparar-2").value));
+  const salida = document.querySelector("#resultado-comparacion");
+  let html = `<h3>${formatearNombre(p1.nombre)} frente a ${formatearNombre(p2.nombre)}</h3><ul>`;
+  for (let i = 0; i < p1.estadisticas.length; i++) {
+    const a = p1.estadisticas[i];
+    const b = p2.estadisticas[i];
+    html += `<li>${formatearNombre(a.nombre)}: ${a.valor} - ${b.valor}</li>`;
+  }
+  salida.innerHTML = html + "</ul>";
+});
+
 // Esto es para el buscar al enviar el formulario
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  if (pokemoes.length === 0) {
+  if (pokemons.length === 0) {
     mensaje.textContent =
       "Espera a que se carguen los Pokémon.";
     return;

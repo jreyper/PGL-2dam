@@ -465,3 +465,8 @@ Las dificultades que he tenido ha sido sobretodo en el codigo de javaScript porq
 Pues se podrían poner los pokemon que más te gusten añadirlos a favorito. Poner mas información, por ejemplo, los movimientos que tengan, evoluciones, etc....También que se puedan comparar estadisticas de un pokemon con otro. Y hasta poder filtrar por mas de un tipo o buscar por sus estadisticas.
 
 
+### Modificacion 3 exámen
+
+En esta modificacion lo que hago es comparar 2 pokemon. Primero lo que hago es poner el html para el boton, las opciones y el resultado. Seguidamente creo una funcion para comparar los pokemon que se llama `CargarOpcionesComparacion()` para seleccionar los poquemos que quiero comparar. Despues creo otra funcion que muestra el resultado de la comparacion con las estadisticas de los pokemon.
+
+![cap24](assets/img/cap24.png)
