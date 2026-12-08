@@ -1,14 +1,21 @@
+// Pantalla de la práctica: CalculadoraScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import TeclaCalculadora from '../components/TeclaCalculadora';
 
+// Componente o función CalculadoraScreen: es el punto principal de esta parte del código.
 export default function CalculadoraScreen() {
+  // Estado de pantalla: guarda un dato que puede cambiar; setPantalla permite actualizarlo.
   const [pantalla, setPantalla] = useState('0');
+  // Estado de anterior: guarda un dato que puede cambiar; setAnterior permite actualizarlo.
   const [anterior, setAnterior] = useState<number | null>(null);
+  // Estado de operacion: guarda un dato que puede cambiar; setOperacion permite actualizarlo.
   const [operacion, setOperacion] = useState<string | null>(null);
+  // Estado de reiniciarPantalla: guarda un dato que puede cambiar; setReiniciarPantalla permite actualizarlo.
   const [reiniciarPantalla, setReiniciarPantalla] = useState(false);
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const pulsarNumero = (num: string) => {
     if (pantalla === '0' || reiniciarPantalla) {
       setPantalla(num);
@@ -18,6 +25,7 @@ export default function CalculadoraScreen() {
     }
   };
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const pulsarPunto = () => {
     if (reiniciarPantalla) {
       setPantalla('0.');
@@ -29,6 +37,7 @@ export default function CalculadoraScreen() {
     }
   };
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const limpiar = () => {
     setPantalla('0');
     setAnterior(null);
@@ -36,13 +45,16 @@ export default function CalculadoraScreen() {
     setReiniciarPantalla(false);
   };
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const seleccionarOperacion = (op: string) => {
     setAnterior(parseFloat(pantalla));
     setOperacion(op);
     setReiniciarPantalla(true);
   };
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const calcularResultado = () => {
+    // Comprueba esta condición y muestra una respuesta antes de continuar.
     if (anterior === null || operacion === null) return;
     const actual = parseFloat(pantalla);
     let resultado = 0;
@@ -68,6 +80,7 @@ export default function CalculadoraScreen() {
     setReiniciarPantalla(true);
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <SafeAreaView style={styles.contenedor}>
       <View style={styles.visor}>
@@ -119,6 +132,7 @@ export default function CalculadoraScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: {
     flex: 1,

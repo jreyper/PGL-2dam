@@ -1,5 +1,7 @@
+// Pantalla de la práctica: ListaProductosScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
+// Datos iniciales que utiliza esta pantalla.
 const PRODUCTOS = [
   { id: '1', nombre: 'Teclado', precio: 29.99, stock: 15 },
   { id: '2', nombre: 'Ratón', precio: 14.50, stock: 32 },
@@ -8,7 +10,9 @@ const PRODUCTOS = [
   { id: '5', nombre: 'Altavoces', precio: 34.95, stock: 20 },
 ];
 
+// Componente o función ListaProductosScreen: es el punto principal de esta parte del código.
 export default function ListaProductosScreen() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <FlatList
       data={PRODUCTOS}
@@ -25,6 +29,7 @@ export default function ListaProductosScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   cabecera: { fontSize: 22, fontWeight: 'bold', textAlign: 'center', padding: 16 },
   item: { padding: 12, gap: 4 },

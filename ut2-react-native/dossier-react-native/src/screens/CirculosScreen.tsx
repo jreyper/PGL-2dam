@@ -1,11 +1,17 @@
+// Pantalla de la práctica: CirculosScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+// Componente o función CirculosScreen: es el punto principal de esta parte del código.
 export default function CirculosScreen() {
+  // Estado de colores: guarda un dato que puede cambiar; setColores permite actualizarlo.
   const [colores, setColores] = useState<string[]>([]);
+  // Estado de esWrap: guarda un dato que puede cambiar; setEsWrap permite actualizarlo.
   const [esWrap, setEsWrap] = useState(true);
+  // Estado de esRow: guarda un dato que puede cambiar; setEsRow permite actualizarlo.
   const [esRow, setEsRow] = useState(true);
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const agregarCirculo = () => {
     const r = Math.min(255, Math.floor(Math.random() * 256));
     const g = Math.min(255, Math.floor(Math.random() * 256));
@@ -13,6 +19,7 @@ export default function CirculosScreen() {
     setColores(prev => [...prev, `rgb(${r}, ${g}, ${b})`]);
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.contenedor}>
       <View style={styles.controles}>
@@ -52,6 +59,7 @@ export default function CirculosScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: {
     flex: 1,

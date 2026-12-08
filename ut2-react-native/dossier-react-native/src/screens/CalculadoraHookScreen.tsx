@@ -1,10 +1,13 @@
+// Pantalla de la práctica: CalculadoraHookScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { StyleSheet, Text, View } from 'react-native';
 import TeclaCalculadora from '../components/TeclaCalculadora';
 import { useCalculadora } from '../hooks/useCalculadora';
 
+// Componente o función CalculadoraHookScreen: es el punto principal de esta parte del código.
 export default function CalculadoraHookScreen() {
   const { pantalla, pulsarNumero, pulsarOperacion, calcularResultado, limpiar } = useCalculadora();
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.contenedor}>
       <Text style={styles.resultado}>{pantalla}</Text>
@@ -36,6 +39,7 @@ export default function CalculadoraHookScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: { flex: 1, justifyContent: 'center', padding: 20, gap: 10 },
   resultado: { fontSize: 40, textAlign: 'right', marginBottom: 20, padding: 10, backgroundColor: '#eee' },

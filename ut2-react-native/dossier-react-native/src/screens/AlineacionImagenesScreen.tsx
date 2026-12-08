@@ -1,9 +1,13 @@
+// Pantalla de la práctica: AlineacionImagenesScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 type JustifyTipo = 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 type AlignTipo = 'flex-start' | 'flex-end' | 'center' | 'stretch';
 
+// Datos iniciales que utiliza esta pantalla.
 const VALORES_JUSTIFY: JustifyTipo[] = [
   'flex-start',
   'flex-end',
@@ -13,11 +17,16 @@ const VALORES_JUSTIFY: JustifyTipo[] = [
   'space-evenly',
 ];
 
+// Componente o función AlineacionImagenesScreen: es el punto principal de esta parte del código.
 export default function AlineacionImagenesScreen() {
+  // Estado de textoInput: guarda un dato que puede cambiar; setTextoInput permite actualizarlo.
   const [textoInput, setTextoInput] = useState('center');
+  // Estado de justify: guarda un dato que puede cambiar; setJustify permite actualizarlo.
   const [justify, setJustify] = useState<JustifyTipo>('center');
+  // Estado de align: guarda un dato que puede cambiar; setAlign permite actualizarlo.
   const [align, setAlign] = useState<AlignTipo>('center');
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const manejarCambioJustify = (texto: string) => {
     setTextoInput(texto);
     const limpio = texto.trim().toLowerCase() as JustifyTipo;
@@ -26,6 +35,7 @@ export default function AlineacionImagenesScreen() {
     }
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.contenedor}>
       <Text style={styles.label}>Escribe justifyContent válido:</Text>
@@ -72,6 +82,7 @@ export default function AlineacionImagenesScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: {
     flex: 1,

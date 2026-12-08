@@ -1,3 +1,4 @@
+// Componente reutilizable: app-tabs.web. Se puede usar desde distintas pantallas para no repetir código.
 import {
   Tabs,
   TabList,
@@ -15,7 +16,9 @@ import { ExternalLink } from './external-link';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 
+// Componente o función AppTabs: es el punto principal de esta parte del código.
 export default function AppTabs() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
@@ -33,7 +36,9 @@ export default function AppTabs() {
   );
 }
 
+// Componente o función TabButton: es el punto principal de esta parte del código.
 export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView
@@ -47,10 +52,12 @@ export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps
   );
 }
 
+// Componente o función CustomTabList: es el punto principal de esta parte del código.
 export function CustomTabList(props: TabListProps) {
   const scheme = useColorScheme();
   const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
@@ -75,6 +82,7 @@ export function CustomTabList(props: TabListProps) {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   tabListContainer: {
     position: 'absolute',

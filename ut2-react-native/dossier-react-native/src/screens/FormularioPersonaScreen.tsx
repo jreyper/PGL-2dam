@@ -1,6 +1,8 @@
+// Pantalla de la práctica: FormularioPersonaScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import { Alert, Button, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 type DatosPersona = {
   nombre: string;
   edad: string;
@@ -8,20 +10,25 @@ type DatosPersona = {
   jubilado: boolean;
 };
 
+// Componente o función FormularioPersonaScreen: es el punto principal de esta parte del código.
 export default function FormularioPersonaScreen() {
+  // Estado de datos: guarda un dato que puede cambiar; setDatos permite actualizarlo.
   const [datos, setDatos] = useState<DatosPersona>({
     nombre: '',
     edad: '',
     casado: false,
     jubilado: false,
   });
+  // Estado de enviado: guarda un dato que puede cambiar; setEnviado permite actualizarlo.
   const [enviado, setEnviado] = useState(false);
 
+  // Función auxiliar cambiarCampo: prepara una acción o contenido que se utiliza en esta parte.
   function cambiarCampo<K extends keyof DatosPersona>(campo: K, valor: DatosPersona[K]) {
     setDatos(actual => ({ ...actual, [campo]: valor }));
     setEnviado(false);
   }
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const enviar = () => {
     const edadNum = Number(datos.edad);
     if (datos.nombre.trim() === '') {
@@ -35,6 +42,7 @@ export default function FormularioPersonaScreen() {
     setEnviado(true);
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.pantalla}>
       <Text style={styles.titulo}>Formulario Persona</Text>
@@ -79,6 +87,7 @@ export default function FormularioPersonaScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   pantalla: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
   titulo: { fontSize: 18, fontWeight: 'bold' },

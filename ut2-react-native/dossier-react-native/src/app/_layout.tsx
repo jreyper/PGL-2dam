@@ -1,6 +1,9 @@
+// Configuración de la navegación: define cómo se organizan las pantallas de esta sección.
 import { Stack } from 'expo-router';
 
+// Componente o función RootLayout: es el punto principal de esta parte del código.
 export default function RootLayout() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <Stack>
       <Stack.Screen name="index" options={{ title: 'Índice de Prácticas' }} />
@@ -29,6 +32,17 @@ export default function RootLayout() {
       <Stack.Screen name="stack/p22" options={{ title: 'Práctica 22 · Personalizar cabecera' }} />
       <Stack.Screen name="stack/p23" options={{ title: 'Práctica 23 · Lista de tareas' }} />
       <Stack.Screen name="drawer/p24" options={{ title: 'Práctica 24 · Drawer con tareas y «About»' }} />
+      <Stack.Screen name="drawer/p25" options={{ title: 'Práctica 25 · Drawer personalizado' }} />
+      <Stack.Screen name="drawer/p26" options={{ title: 'Práctica 26 · Mascotas' }} />
+      <Stack.Screen name="tabs/p27" options={{ title: 'Práctica 27 · Tabs y Stack' }} />
+      <Stack.Screen name="pokemon/p28" options={{ title: 'Práctica 28 · Pokémon' }} />
+      <Stack.Screen name="ubicacion/p29" options={{ title: 'Práctica 29 · Localización' }} />
+      <Stack.Screen name="ubicacion/p30" options={{ title: 'Práctica 30 · Historial' }} />
+      <Stack.Screen name="web/p31" options={{ title: 'Práctica 31 · Web y noticias' }} />
+      <Stack.Screen name="sql/p32" options={{ title: 'Práctica 32 · Guardar personas' }} />
+      <Stack.Screen name="sql/p33" options={{ title: 'Práctica 33 · Recuperar personas' }} />
+      <Stack.Screen name="sql/tienda" options={{ title: 'Tienda SQLite' }} />
+      <Stack.Screen name="sql/casas" options={{ title: 'Propietarios y casas' }} />
     </Stack>
   );
 }

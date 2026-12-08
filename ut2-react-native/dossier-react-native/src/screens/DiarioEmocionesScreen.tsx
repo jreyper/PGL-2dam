@@ -1,6 +1,8 @@
+// Pantalla de la práctica: DiarioEmocionesScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, Button, FlatList } from 'react-native';
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 interface Entrada {
   id: string;
   texto: string;
@@ -8,11 +10,16 @@ interface Entrada {
   emocion: 'happy' | 'sad' | 'neutral';
 }
 
+// Componente o función DiarioEmocionesScreen: es el punto principal de esta parte del código.
 export default function DiarioEmocionesScreen() {
+  // Estado de texto: guarda un dato que puede cambiar; setTexto permite actualizarlo.
   const [texto, setTexto] = useState('');
+  // Estado de entradas: guarda un dato que puede cambiar; setEntradas permite actualizarlo.
   const [entradas, setEntradas] = useState<Entrada[]>([]);
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const agregarEntrada = () => {
+    // Comprueba esta condición y muestra una respuesta antes de continuar.
     if (!texto.trim()) return;
 
     let emocion: 'happy' | 'sad' | 'neutral' = 'neutral';
@@ -36,7 +43,9 @@ export default function DiarioEmocionesScreen() {
     setTexto('');
   };
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const renderIcono = (emocion: Entrada['emocion']) => {
+    // Comprueba esta condición y muestra una respuesta antes de continuar.
     if (emocion === 'happy') return <Text style={styles.icono}>😊</Text>;
     if (emocion === 'sad') return <Text style={styles.icono}>😢</Text>;
     return <Text style={styles.icono}>😐</Text>;

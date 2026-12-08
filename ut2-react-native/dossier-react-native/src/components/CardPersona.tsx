@@ -1,14 +1,20 @@
+// Componente reutilizable: CardPersona. Se puede usar desde distintas pantallas para no repetir código.
 import { useState } from 'react';
 import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 type Props = {
   id: string;
   onEliminar: (id: string) => void;
 };
 
+// Componente o función CardPersona: es el punto principal de esta parte del código.
 export default function CardPersona({ id, onEliminar }: Props) {
+  // Estado de nombre: guarda un dato que puede cambiar; setNombre permite actualizarlo.
   const [nombre, setNombre] = useState('');
+  // Estado de altura: guarda un dato que puede cambiar; setAltura permite actualizarlo.
   const [altura, setAltura] = useState('');
+  // Estado de peso: guarda un dato que puede cambiar; setPeso permite actualizarlo.
   const [peso, setPeso] = useState('');
 
   const p = Number(peso);
@@ -21,6 +27,7 @@ export default function CardPersona({ id, onEliminar }: Props) {
     a > 0;
   const imc = imcValido ? (p / (a * a)).toFixed(2) : '--';
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.card}>
       <View style={styles.fila}>
@@ -58,6 +65,7 @@ export default function CardPersona({ id, onEliminar }: Props) {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   card: {
     padding: 14,

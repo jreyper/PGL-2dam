@@ -1,18 +1,23 @@
+// Pantalla de inicio: muestra los accesos para entrar en las distintas prácticas.
 import { View, Text, FlatList, Pressable, Button } from 'react-native';
 import { router } from 'expo-router';
 import { useTareas } from './TareasContext';
 
+// Componente o función ListaTareas: es el punto principal de esta parte del código.
 export default function ListaTareas() {
   const { tareas, setTareas } = useTareas();
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const alternar = (id: number) =>
     setTareas((prev) =>
       prev.map((t) => (t.id === id ? { ...t, completada: !t.completada } : t))
     );
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const eliminar = (id: number) =>
     setTareas((prev) => prev.filter((t) => t.id !== id));
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={{ flex: 1, padding: 16 }}>
       <Button title="+ Nueva Tarea" onPress={() => router.push('/stack/p23/editar')} />

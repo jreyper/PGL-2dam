@@ -1,3 +1,4 @@
+// Componente reutilizable: animated-icon. Se puede usar desde distintas pantallas para no repetir código.
 import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
 import { useState } from 'react';
@@ -8,10 +9,14 @@ import { scheduleOnRN } from 'react-native-worklets';
 const INITIAL_SCALE_FACTOR = Dimensions.get('screen').height / 90;
 const DURATION = 600;
 
+// Componente o función AnimatedSplashOverlay: es el punto principal de esta parte del código.
 export function AnimatedSplashOverlay() {
+  // Estado de animate: guarda un dato que puede cambiar; setAnimate permite actualizarlo.
   const [animate, setAnimate] = useState(false);
+  // Estado de visible: guarda un dato que puede cambiar; setVisible permite actualizarlo.
   const [visible, setVisible] = useState(true);
 
+  // Comprueba esta condición y muestra una respuesta antes de continuar.
   if (!visible) return null;
 
   const splashKeyframe = new Keyframe({
@@ -95,7 +100,9 @@ const glowKeyframe = new Keyframe({
   },
 });
 
+// Componente o función AnimatedIcon: es el punto principal de esta parte del código.
 export function AnimatedIcon() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.iconContainer}>
       <Animated.View entering={glowKeyframe.duration(60 * 1000 * 4)} style={styles.glow}>
@@ -110,6 +117,7 @@ export function AnimatedIcon() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   imageContainer: {
     justifyContent: 'center',

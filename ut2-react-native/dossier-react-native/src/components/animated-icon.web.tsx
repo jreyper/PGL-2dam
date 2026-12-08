@@ -1,3 +1,4 @@
+// Componente reutilizable: animated-icon.web. Se puede usar desde distintas pantallas para no repetir código.
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Keyframe, Easing } from 'react-native-reanimated';
@@ -5,6 +6,7 @@ import Animated, { Keyframe, Easing } from 'react-native-reanimated';
 import classes from './animated-icon.module.css';
 const DURATION = 300;
 
+// Componente o función AnimatedSplashOverlay: es el punto principal de esta parte del código.
 export function AnimatedSplashOverlay() {
   return null;
 }
@@ -54,7 +56,9 @@ const glowKeyframe = new Keyframe({
   },
 });
 
+// Componente o función AnimatedIcon: es el punto principal de esta parte del código.
 export function AnimatedIcon() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.iconContainer}>
       <Animated.View entering={glowKeyframe.duration(60 * 1000 * 4)} style={styles.glow}>
@@ -72,6 +76,7 @@ export function AnimatedIcon() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',

@@ -1,13 +1,18 @@
+// Pantalla de la práctica: InsertarEmoticonosScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, TouchableOpacity } from 'react-native';
 
+// Componente o función InsertarEmoticonosScreen: es el punto principal de esta parte del código.
 export default function InsertarEmoticonosScreen() {
+  // Estado de texto: guarda un dato que puede cambiar; setTexto permite actualizarlo.
   const [texto, setTexto] = useState('');
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const insertarEmoji = (emoji: string) => {
     setTexto((actual) => actual + emoji);
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Insertar Emoticonos</Text>
@@ -41,6 +46,7 @@ export default function InsertarEmoticonosScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, paddingTop: 50, backgroundColor: '#fff' },
   title: { fontSize: 22, fontWeight: 'bold', marginBottom: 20 },

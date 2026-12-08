@@ -1,5 +1,7 @@
+// Componente reutilizable: CajaFlex. Se puede usar desde distintas pantallas para no repetir código.
 import { Alert, StyleProp, StyleSheet, Text, TouchableHighlight, TouchableOpacity, View, ViewStyle } from 'react-native';
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 type Props = {
   nombre: string;
   bg?: string;
@@ -9,6 +11,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
+// Componente o función CajaFlex: es el punto principal de esta parte del código.
 export default function CajaFlex({
   nombre,
   bg = '#607d8b',
@@ -17,11 +20,13 @@ export default function CajaFlex({
   onDecrementar,
   style,
 }: Props) {
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const manejarIncremento = () => {
     Alert.alert('Flex aumentado', `${nombre} ahora tiene flex: ${valorFlex + 1}`);
     onIncrementar();
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={[styles.cajaBase, { backgroundColor: bg, flex: valorFlex }, style]}>
       <Text style={styles.titulo}>
@@ -45,6 +50,7 @@ export default function CajaFlex({
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   cajaBase: {
     minHeight: 80,

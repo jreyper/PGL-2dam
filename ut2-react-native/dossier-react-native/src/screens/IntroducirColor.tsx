@@ -1,3 +1,4 @@
+// Pantalla de la práctica: IntroducirColor. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import {
   Alert,
@@ -10,11 +11,16 @@ import {
   processColor,
 } from 'react-native';
 
+// Componente o función IntroducirColorScreen: es el punto principal de esta parte del código.
 export default function IntroducirColorScreen() {
+  // Estado de fondo: guarda un dato que puede cambiar; setFondo permite actualizarlo.
   const [fondo, setFondo] = useState('white');
+  // Estado de visible: guarda un dato que puede cambiar; setVisible permite actualizarlo.
   const [visible, setVisible] = useState(false);
+  // Estado de colorEscrito: guarda un dato que puede cambiar; setColorEscrito permite actualizarlo.
   const [colorEscrito, setColorEscrito] = useState('lightblue');
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const aceptarColor = () => {
     const color = colorEscrito.trim().toLowerCase();
 
@@ -26,6 +32,7 @@ export default function IntroducirColorScreen() {
     }
   };
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={[styles.pantalla, { backgroundColor: fondo }]}>
       <Text style={styles.texto}>Color actual: {fondo}</Text>
@@ -55,6 +62,7 @@ export default function IntroducirColorScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   pantalla: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
   texto: { fontSize: 18, fontWeight: 'bold' },

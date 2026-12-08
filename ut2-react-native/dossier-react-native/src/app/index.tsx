@@ -1,7 +1,10 @@
+// Pantalla de inicio: muestra los accesos para entrar en las distintas prácticas.
 import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 
+// Componente o función Index: es el punto principal de esta parte del código.
 export default function Index() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <ScrollView contentContainerStyle={styles.contenedor}>
       <Text style={styles.titulo}>Prácticas de React Native con Expo</Text>
@@ -30,11 +33,28 @@ export default function Index() {
       <Link href="/stack/p21" style={styles.enlace}>Práctica 21 · Stack con tres pantallas</Link>
       <Link href="/stack/p22" style={styles.enlace}>Práctica 22 · Personalizar cabecera</Link>
       <Link href="/stack/p23" style={styles.enlace}>Práctica 23 · Lista de tareas</Link>
-      <Link href="/drawer/p24" style={styles.enlace}>Práctica 24 · Drawer con tareas y «About»</Link>
+      <Link href="/drawer/p24/tareas" style={styles.enlace}>Práctica 24 · Drawer con tareas y «About»</Link>
+      <Link href="/drawer/p25" style={styles.enlace}>Práctica 25 · Drawer personalizado</Link>
+      <Link href="/drawer/p26" style={styles.enlace}>Práctica 26 · Aplicación de mascotas</Link>
+      <Link href="/tabs/p27" style={styles.enlace}>Práctica 27 · Tabs y Stack</Link>
+      <Link href="/pokemon/p28" style={styles.enlace}>Práctica 28 · Aplicación Pokémon</Link>
+      <Link href="/ubicacion/p29" style={styles.enlace}>Práctica 29 · Localización</Link>
+      <Link href="/ubicacion/p30" style={styles.enlace}>Práctica 30 · Historial de ubicaciones</Link>
+      <Link href="/web/p31" style={styles.enlace}>Práctica 31 · Web y noticias RSS</Link>
+      <Link href="/sql/p32" style={styles.enlace}>Práctica 32 · Guardar personas</Link>
+      <Link href="/sql/p33" style={styles.enlace}>Práctica 33 · Recuperar personas</Link>
+      <Link href="/sql/tienda" style={styles.enlace}>Práctica 34 · Tienda de productos</Link>
+      <Link href="/sql/tienda/categorias" style={styles.enlace}>Práctica 35 · Crear categorías</Link>
+      <Link href="/sql/tienda" style={styles.enlace}>Práctica 36 · Asignar categorías</Link>
+      <Link href="/sql/tienda/lista" style={styles.enlace}>Práctica 37 · Mostrar categorías</Link>
+      <Link href="/sql/casas" style={styles.enlace}>Práctica 38 · Propietarios y casas</Link>
+      <Link href="/sql/casas/asociar" style={styles.enlace}>Práctica 39 · Eliminar asociaciones</Link>
+      <Link href="/sql/casas/transaccion" style={styles.enlace}>Práctica 40 · Guardado transaccional</Link>
     </ScrollView>
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: {
     padding: 20,

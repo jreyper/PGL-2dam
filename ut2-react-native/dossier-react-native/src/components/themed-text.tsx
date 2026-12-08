@@ -1,16 +1,20 @@
+// Componente reutilizable: themed-text. Se puede usar desde distintas pantallas para no repetir código.
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
 import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 export type ThemedTextProps = TextProps & {
   type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
   themeColor?: ThemeColor;
 };
 
+// Componente o función ThemedText: es el punto principal de esta parte del código.
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const theme = useTheme();
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
 }
 

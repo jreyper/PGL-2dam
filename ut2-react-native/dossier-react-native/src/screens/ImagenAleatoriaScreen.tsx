@@ -1,15 +1,20 @@
+// Pantalla de la práctica: ImagenAleatoriaScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+// Datos iniciales que utiliza esta pantalla.
 const imagenes = [
   { nombre: 'Cristiano Ronaldo', source: require('../../assets/img/cristianoRonaldo.jpeg') },
   { nombre: 'Antonio Recio', source: require('../../assets/img/antonioRecio.jpeg') },
   { nombre: 'Slenderman', source: require('../../assets/img/slenderman.jpeg') },
 ];
 
+// Componente o función ImagenAleatoriaScreen: es el punto principal de esta parte del código.
 export default function ImagenAleatoriaScreen() {
+  // Estado de indice: guarda un dato que puede cambiar; setIndice permite actualizarlo.
   const [indice, setIndice] = useState(0);
 
+  // Función auxiliar: reúne esta acción para poder ejecutarla cuando haga falta.
   const elegirAleatoria = () => {
     const nuevoIndice = Math.floor(Math.random() * imagenes.length);
     setIndice(nuevoIndice);
@@ -17,6 +22,7 @@ export default function ImagenAleatoriaScreen() {
 
   const elegida = imagenes[indice];
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.contenedor}>
       <Text style={styles.titulo}>{elegida.nombre}</Text>
@@ -29,6 +35,7 @@ export default function ImagenAleatoriaScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: {
     flex: 1,

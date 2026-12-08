@@ -1,7 +1,10 @@
+// Pantalla de la práctica: PrincipalScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { StyleSheet, Text, View } from 'react-native';
 import Caja from '../components/Caja';
 
+// Componente o función PrincipalScreen: es el punto principal de esta parte del código.
 export default function PrincipalScreen() {
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.contenedor}>
       <Text style={styles.titulo}>Contenedor Principal</Text>
@@ -14,6 +17,7 @@ export default function PrincipalScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   contenedor: {
     flex: 1,

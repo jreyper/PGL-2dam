@@ -1,12 +1,15 @@
+// Componente reutilizable: app-tabs. Se puede usar desde distintas pantallas para no repetir código.
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useColorScheme } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 
+// Componente o función AppTabs: es el punto principal de esta parte del código.
 export default function AppTabs() {
   const scheme = useColorScheme();
   const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <NativeTabs
       backgroundColor={colors.background}

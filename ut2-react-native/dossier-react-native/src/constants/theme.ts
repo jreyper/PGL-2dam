@@ -1,3 +1,4 @@
+// Valores y estilos compartidos por la aplicación para mantener una apariencia coherente.
 /**
  * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
@@ -24,6 +25,7 @@ export const Colors = {
   },
 } as const;
 
+// Tipo de TypeScript: define qué datos y propiedades debe tener este objeto.
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({

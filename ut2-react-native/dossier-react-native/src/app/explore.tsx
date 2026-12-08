@@ -1,3 +1,4 @@
+// Pantalla o navegación de la sección explore: organiza el contenido que se muestra al usuario.
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
 import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
@@ -11,6 +12,7 @@ import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+// Componente o función TabTwoScreen: es el punto principal de esta parte del código.
 export default function TabTwoScreen() {
   const safeAreaInsets = useSafeAreaInsets();
   const insets = {
@@ -32,6 +34,7 @@ export default function TabTwoScreen() {
     },
   });
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <ScrollView
       style={[styles.scrollView, { backgroundColor: theme.background }]}
@@ -125,6 +128,7 @@ export default function TabTwoScreen() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   scrollView: {
     flex: 1,

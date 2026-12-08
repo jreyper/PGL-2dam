@@ -1,8 +1,12 @@
+// Pantalla de la práctica: InicioScreen. Aquí se muestra la interfaz y se gestiona su comportamiento.
 import { useState } from 'react';
 import { Button, StyleSheet, Text, View } from 'react-native';
 
+// Componente o función Index: es el punto principal de esta parte del código.
 export default function Index() {
+  // Estado de contador: guarda un dato que puede cambiar; setContador permite actualizarlo.
   const [contador, setContador] = useState(0);
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <View style={styles.pantalla}>
       <View style={styles.caja}>
@@ -24,6 +28,7 @@ export default function Index() {
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   pantalla: {
     alignItems: 'center',

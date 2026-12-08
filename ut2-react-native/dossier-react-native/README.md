@@ -143,6 +143,95 @@ Una opción del menú abre el listado y edición de tareas mediante `Stack`, mie
 ![cap38](assets/img/cap38.png)
 ![cap39](assets/img/cap39.png)
 
+### Práctica 25. Personalización y orientación del Drawer
+Configuro el Drawer con anchura 200, fondo personalizado y un contenido propio. Incluyo `DrawerItemList` para conservar los enlaces de navegación; si se sustituye el contenido predeterminado sin añadir ese componente ni enlaces propios, las opciones dejan de mostrarse. La orientación se comprueba girando el emulador; el menú mantiene su navegación y adapta la disposición al espacio disponible.
 
+![cap40](assets/img/cap40.png)
+![cap41](assets/img/cap41.png)
+![cap42](assets/img/cap42.png)
 
+### Práctica 26. Aplicación de mascotas
+Creo un Drawer con una lista de mascotas. Al seleccionar una, navego a una ruta dinámica `[id].tsx` que muestra su ficha con nombre, tipo, edad y descripción.
 
+![cap43](assets/img/cap43.png)
+![cap44](assets/img/cap44.png)
+![cap45](assets/img/cap45.png)
+
+### Práctica 27. Tabs combinadas con Stack
+Creo dos pestañas, Inicio y Perfil. La pestaña Inicio contiene su propio Stack: desde ella se abre una pantalla de detalle y se puede regresar sin perder las pestañas.
+
+![cap46](assets/img/cap46.png)
+![cap47](assets/img/cap47.png)
+
+### Práctica 28. Aplicación Pokémon
+Consulto PokeAPI con `fetch`, muestro una lista con imágenes y abro el detalle de cada Pokémon. La aplicación contempla carga, errores de conexión y una lista vacía.
+
+![cap48](assets/img/cap48.png)
+![cap49](assets/img/cap49.png)
+
+### Práctica 29. Localización del dispositivo
+Solicito el permiso de ubicación en primer plano y muestro latitud y longitud. Si se rechaza el permiso o falla la localización, aparece un mensaje.
+
+![cap50](assets/img/cap50.png)
+![cap51](assets/img/cap51.png)
+![cap52](assets/img/cap52.png)
+
+### Práctica 30. Historial de ubicaciones
+Amplío la pantalla de localización para guardar latitud, longitud y timestamp en AsyncStorage. El botón Historial recupera todas las posiciones guardadas, que permanecen después de cerrar la aplicación.
+
+![cap53](assets/img/cap53.png)
+
+### Práctica 31. Contenido web y noticias
+Muestro la web de BBC en una WebView y obtengo su RSS público (`https://feeds.bbci.co.uk/news/world/rss.xml`). Proceso los elementos XML para mostrar títulos; al seleccionar uno, abro su enlace en la WebView. Si el servidor RSS no responde, se muestra un mensaje.
+
+![cap54](assets/img/cap54.png)
+![cap55](assets/img/cap55.png)
+
+### Práctica 32. Guardar personas
+Creo la tabla `personas` en SQLite y un formulario que inserta nombres con `runAsync` y parámetros. La tabla se crea con `IF NOT EXISTS` para evitar duplicados.
+
+![cap56](assets/img/cap56.png)
+
+### Práctica 33. Recuperar personas
+Consulto los registros con `getAllAsync` y los muestro con `FlatList`. La lista se actualiza al volver a la pantalla o al pulsar Actualizar.
+
+![cap57](assets/img/cap57.png)
+
+### Práctica 34. Tienda de productos
+Creo la tabla de productos y un formulario para guardar nombre, precio, stock y estado descontinuado. La lista permite filtrar por nombre y rango de precio, y ordenar por nombre ascendente mediante un Switch.
+
+![cap58](assets/img/cap58.png)
+![cap59](assets/img/cap59.png)
+
+### Práctica 35. Crear categorías
+Añado una pestaña para registrar categorías en SQLite y consultar las ya guardadas. El nombre es único para evitar duplicados.
+
+![cap60](assets/img/cap60.png)
+
+### Práctica 36. Asignar categorías a productos
+El formulario de producto permite elegir una categoría existente y guardar su identificador en `categoria_id`. Se mantienen los campos y filtros de la tienda.
+
+![cap61](assets/img/cap61.png)
+
+### Práctica 37. Mostrar las categorías
+Añado una pestaña que consulta las categorías y sus productos relacionados mediante `LEFT JOIN` y los presenta en una `FlatList`.
+
+![cap62](assets/img/cap62.png)
+
+### Práctica 38. Propietarios y casas
+Creo las tablas `propietarios`, `casas` y `propietarios_casas`. Las pestañas permiten registrar propietarios, casas y asociaciones, y consultar las casas de cada propietario.
+
+![cap63](assets/img/cap63.png)
+![cap67](assets/img/cap67.png)
+
+### Práctica 39. Eliminar asociaciones
+Añado la eliminación de una relación utilizando el identificador del propietario y la referencia catastral. Solo se borra la fila de `propietarios_casas`; no se eliminan propietarios ni casas.
+
+![cap64](assets/img/cap64.png)
+![cap65](assets/img/cap65.png)
+![cap66](assets/img/cap66.png)
+
+### Práctica 40. Guardado transaccional
+Implemento `saveAtOnce(casas: Casa[])` con `withExclusiveTransactionAsync`. Incluyo un guardado correcto y una prueba con referencia duplicada para comprobar que se revierte la transacción completa.
+
+![cap68](assets/img/cap68.png)

@@ -1,3 +1,4 @@
+// Componente reutilizable: collapsible. Se puede usar desde distintas pantallas para no repetir código.
 import { SymbolView } from 'expo-symbols';
 import { PropsWithChildren, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
@@ -8,10 +9,13 @@ import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+// Componente o función Collapsible: es el punto principal de esta parte del código.
 export function Collapsible({ children, title }: PropsWithChildren & { title: string }) {
+  // Estado de isOpen: guarda un dato que puede cambiar; setIsOpen permite actualizarlo.
   const [isOpen, setIsOpen] = useState(false);
   const theme = useTheme();
 
+  // A partir de aquí se construye la parte visual que verá el usuario.
   return (
     <ThemedView>
       <Pressable
@@ -40,6 +44,7 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
   );
 }
 
+// Estilos de la pantalla: agrupa las propiedades visuales para poder reutilizarlas.
 const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
